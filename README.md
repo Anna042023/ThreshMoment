@@ -98,8 +98,6 @@ python experiments/lifecycle_analysis/analysis/run_lifecycle_jitter.py
 python experiments/lifecycle_analysis/analysis/make_lifecycle_figure.py
 ```
 
-This generates `B_r72_lifecycle_jitter.pdf` locally in the `analysis/` directory. It is **not distributed in this repository** and `.gitignore` prevents tracking generated PDFs.
-
 ### 3. 📋 Inspect recorded phase-map evidence
 
 The root `data/` directory contains the original measured profile table, ratio-of-medians table, and a separate saved geometry descriptor. No replacement data were synthesized or altered during packaging. The `profile_json` column in both copies of the profile CSV is preserved **exactly**, even though some paths it mentions may point to profiling artifacts absent from this archive.
