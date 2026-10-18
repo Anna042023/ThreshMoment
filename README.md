@@ -103,14 +103,3 @@ This generates `B_r72_lifecycle_jitter.pdf` locally in the `analysis/` directory
 ### 3. 📋 Inspect recorded phase-map evidence
 
 The root `data/` directory contains the original measured profile table, ratio-of-medians table, and a separate saved geometry descriptor. No replacement data were synthesized or altered during packaging. The `profile_json` column in both copies of the profile CSV is preserved **exactly**, even though some paths it mentions may point to profiling artifacts absent from this archive.
-
-## 🧪 Reproducibility and limitations
-
-| Component | Included? | Evidence type |
-|---|---|---|
-| Paired DuckDB profile stability | ✅ Script, measured input, recorded output | Bootstrap of existing measurements |
-| Maintenance/reuse lifecycle analysis | ✅ Scripts, recorded inputs and outputs | Recombination of existing measurements |
-| Historical phase-map records | ✅ CSV files | Stored profiling observations |
-| Full DuckDB native fused operator | ❌ Not in original ZIP | Requires original native source |
-| 132-width candidate census runner | ❌ Not in original ZIP | Requires original benchmark source |
-| Full system/end-to-end reproduction | ❌ Not claimed | Beyond the supplied archive |
