@@ -63,8 +63,6 @@ python -m pip install -r requirements.txt
 
 ## 🚀 Running the experiments
 
-Run these commands from the repository root unless indicated otherwise.
-
 ### 1. 🔁 Repeated-profile stability analysis
 
 The original script forms paired raw/state observations from the 1,680 recorded route-profile rows and computes a per-geometry bootstrap analysis (24 threshold/window combinations, default 20,000 resamples with seed `20260928`).
@@ -116,23 +114,3 @@ The root `data/` directory contains the original measured profile table, ratio-o
 | Full DuckDB native fused operator | ❌ Not in original ZIP | Requires original native source |
 | 132-width candidate census runner | ❌ Not in original ZIP | Requires original benchmark source |
 | Full system/end-to-end reproduction | ❌ Not claimed | Beyond the supplied archive |
-
-### 🗃️ Archival figure utilities
-
-The four scripts in `scripts/figure_utilities/` are retained **byte-for-byte** from the original source archive so that none of the original Python code is silently removed. They reference now-excluded manuscript PDFs, assets from adjacent projects, or external absolute paths. They are **not** entry points for the two runnable analyses above and **are not expected to run end-to-end from this GitHub archive**. Their original optional dependencies are listed in `requirements-figures.txt`.
-
-## 🔀 Directory renaming map
-
-| Original folder | GitHub folder |
-|---|---|
-| `evidence/historical_r80/r71_experiment_expansion/B/` | `experiments/repeat_stability/analysis/` |
-| `evidence/historical_r80/r71_experiment_expansion/data/` | `experiments/repeat_stability/data/` |
-| `evidence/historical_r80/r72_experiment_expansion/B/` | `experiments/lifecycle_analysis/analysis/` |
-| `evidence/historical_r80/r72_experiment_expansion/data/` | `experiments/lifecycle_analysis/data/` |
-| `scripts/archived_paper_figures/` | `scripts/figure_utilities/` |
-
-All original experimental **script filenames**, existing input CSV filenames, and output CSV filenames remain unchanged; original `../data` paths and script-relative paths therefore continue to work when invoked as documented.
-
-## 📄 Data and license notice
-
-See [`LICENSE_NOTICE.md`](LICENSE_NOTICE.md) and [`PROVENANCE.json`](PROVENANCE.json). The supplied archive does not grant a new software/data redistribution license; verify upstream permissions and any double-blind review requirements **before** making a public GitHub repository.
