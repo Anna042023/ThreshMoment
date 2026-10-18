@@ -1,0 +1,4 @@
+# Dependencies required by the two original analysis runners and plot generator.
+numpy
+pandas
+matplotlib
