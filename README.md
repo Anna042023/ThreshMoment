@@ -5,7 +5,7 @@ ThreshMoment investigates the selection of exact execution routes for historical
 ## ✨ Main contributions
 
 - **🧩 Exact residual-aware decomposition.** A half-open historical query is partitioned into raw left/right boundary fragments and fully covered grid cells. The complete cells are served from maintained composable statistics, while partial cells retain raw-SQL semantics.
-- **⚖️ Shared work-based route comparison.** Raw execution and candidate maintained grids are compared using boundary rows **b**, interior state cells **c**, state footprint **f**, and maintenance work **u**. Semantic feasibility and calibration-independent dominance are checked before lifecycle costing. Raw SQL remains an admissible fallback.
+- **⚖️ Shared work-based route comparison.** Raw execution and candidate maintained grids are compared using boundary rows **b**, interior state cells **c**, state footprint **f**, and maintenance work **u**. Semantic feasibility and calibration-independent dominance are checked before lifecycle costing, and raw SQL remains an admissible fallback.
 - **📐 Lifecycle and candidate-coverage analysis.** The paper evaluates the tradeoff among grid widths, recurring read savings, and update overhead. It also distinguishes an omitted optimal width (coverage error) from misranking among available widths (selection error): a geometry-only rule retains 27 candidates from a 132-width census.
 
 ## 🗂️ Repository structure
