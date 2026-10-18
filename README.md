@@ -1,8 +1,6 @@
-# ⏱️ ThreshMoment
+# ⏱️ ThreshMoment: Residual-Aware Route Comparison for Exact Historical Range Aggregation
 
-**Residual-Aware Route Comparison for Exact Historical Range Aggregation**
-
-ThreshMoment investigates how to select exact execution routes for historical range aggregation when a query may overlap only part of the materialized time grid. Every eligible route must return the same answer as raw SQL; the choice is therefore about **query work, maintained-state footprint, and update cost**, rather than approximation quality.
+ThreshMoment investigates the selection of exact execution routes for historical range aggregation under partial overlap between a query and the materialized time grid. Every eligible route must return results identical to those of raw SQL. The selection is governed by **query work, maintained-state footprint, and update cost**. Approximation quality is not a selection criterion.
 
 ## ✨ Main contributions
 
