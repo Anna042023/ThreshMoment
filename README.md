@@ -4,15 +4,11 @@
 
 ThreshMoment investigates how to select exact execution routes for historical range aggregation when a query may overlap only part of the materialized time grid. Every eligible route must return the same answer as raw SQL; the choice is therefore about **query work, maintained-state footprint, and update cost**, rather than approximation quality.
 
-> **Repository scope.** This repository keeps the original Python analysis code and the CSV/JSON records available in the supplied source archive. It is **not** the full DuckDB native fused-operator implementation or the complete 132-width census benchmark. Recorded experiments can be **reanalyzed**, but the source archive does not contain the code needed to rerun every database experiment reported in the paper.
-
 ## ✨ Main contributions
 
 - **🧩 Exact residual-aware decomposition.** A half-open historical query is partitioned into raw left/right boundary fragments and fully covered grid cells. The complete cells are served from maintained composable statistics, while partial cells retain raw-SQL semantics.
 - **⚖️ Shared work-based route comparison.** Raw execution and candidate maintained grids are compared using boundary rows **b**, interior state cells **c**, state footprint **f**, and maintenance work **u**. Semantic feasibility and calibration-independent dominance are checked before lifecycle costing; raw SQL remains an admissible fallback.
 - **📐 Lifecycle and candidate-coverage analysis.** The paper evaluates the tradeoff among grid widths, recurring read savings, and update overhead. It also distinguishes an omitted optimal width (coverage error) from misranking among available widths (selection error): a geometry-only rule retains 27 candidates from a 132-width census.
-
-The paper reports a native fused state–boundary route in DuckDB 1.5.5, with 5.29–10.42× speedup over raw SQL across 24 query geometries. Those native implementation sources are **not included** in this archive; the scripts below reproduce analyses of **recorded measurements**, not the native benchmark execution.
 
 ## 🗂️ Repository structure
 
@@ -21,9 +17,6 @@ ThreshMoment/
 ├── 📘 README.md
 ├── 📦 requirements.txt
 ├── 🧰 requirements-figures.txt         # Optional legacy figure-tool dependencies
-├── 🚫 .gitignore
-├── 📜 LICENSE_NOTICE.md
-├── 🧾 PROVENANCE.json
 │
 ├── 📂 data/                            # Original supplementary records
 │   ├── B03_native_geometry.json
@@ -58,8 +51,6 @@ ThreshMoment/
         └── 🐍 verify_build.py
 ```
 
-**Preservation policy:** The **7 original `.py` files are unchanged**, as are all **8 original CSV files** (including the original duplicate profile file), and the JSON data file. The script and data **base filenames are unchanged**; only version-stamped folders were replaced with descriptive directory names. No paper PDF, LaTeX source, bibliography, or pre-rendered experimental figure is shipped.
-
 ## ⚙️ Setup
 
 Use Python **3.10+** and install the dependencies:
@@ -69,8 +60,6 @@ python -m venv .venv
 source .venv/bin/activate       # On Windows: .venv\Scripts\activate
 python -m pip install -r requirements.txt
 ```
-
-The retained analysis scripts work on the provided CSV inputs; they do not need the original telemetry dataset or a running DuckDB instance for **CSV-based replay**.
 
 ## 🚀 Running the experiments
 
